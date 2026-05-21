@@ -1,0 +1,548 @@
+/* =========================================
+   ROOT VARIABLES
+========================================= */
+:root {
+
+    /* Colors */
+    --color-primary: #4f46e5;
+    --color-primary-dark: #3730a3;
+    --color-secondary: #0f172a;
+    --color-light: #f8fafc;
+    --color-gray: #64748b;
+    --color-border: #e2e8f0;
+    --color-white: #ffffff;
+
+    /* Typography */
+    --font-primary: Arial, Helvetica, sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+
+    /* Radius */
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    /* Shadows */
+    --shadow-sm: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-md: 0 10px 30px rgba(0,0,0,0.12);
+
+    /* Transition */
+    --transition-default: all 0.3s ease;
+}
+
+/* =========================================
+   RESET
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--color-secondary);
+    background: var(--color-white);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+.container {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+.section {
+    padding: var(--spacing-xl) 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.section-header p {
+    color: var(--color-gray);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 28px;
+
+    border-radius: var(--radius-md);
+
+    font-weight: bold;
+
+    transition: var(--transition-default);
+}
+
+/* Hover com microinteração suave */
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn--primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn--primary:hover {
+    background: var(--color-primary-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.btn--secondary {
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn--secondary:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn--light {
+    background: var(--color-white);
+    color: var(--color-primary);
+}
+
+.btn--light:hover {
+    opacity: 0.9;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+.header {
+    position: sticky;
+    top: 0;
+
+    background: rgba(255,255,255,0.95);
+
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid var(--color-border);
+
+    z-index: 1000;
+}
+
+.header__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 80px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+.nav__list {
+    display: flex;
+    gap: var(--spacing-md);
+
+    list-style: none;
+}
+
+/* Pseudoseletor hover para feedback visual */
+.nav__list a:hover {
+    color: var(--color-primary);
+}
+
+/* =========================================
+   HERO
+========================================= */
+.hero {
+    padding: 8rem 0;
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff 0%,
+            #ffffff 100%
+        );
+}
+
+.hero__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+.hero__text h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: var(--spacing-md);
+}
+
+.hero__text span {
+    color: var(--color-primary);
+}
+
+.hero__text p {
+    color: var(--color-gray);
+    margin-bottom: var(--spacing-md);
+    max-width: 600px;
+}
+
+.hero__actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+/* =========================================
+   DASHBOARD MOCKUP
+========================================= */
+.dashboard-mockup {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+
+    padding: var(--spacing-md);
+
+    box-shadow: var(--shadow-md);
+
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Animação leve apenas com CSS */
+@keyframes float {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.mockup-card,
+.mockup-chart,
+.mockup-table {
+    border-radius: var(--radius-md);
+    background: #e0e7ff;
+    margin-bottom: var(--spacing-sm);
+}
+
+.mockup-card {
+    height: 80px;
+}
+
+.mockup-chart {
+    height: 200px;
+}
+
+.mockup-table {
+    height: 120px;
+}
+
+/* =========================================
+   BENEFITS
+========================================= */
+.benefits__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+}
+
+.benefit-card {
+    padding: var(--spacing-md);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    transition: var(--transition-default);
+}
+
+/* Hover aplicado ao card */
+.benefit-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+}
+
+.benefit-card h3 {
+    margin-bottom: var(--spacing-sm);
+}
+
+/* =========================================
+   FEATURES
+========================================= */
+.features {
+    background: var(--color-light);
+}
+
+.features__grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: var(--spacing-md);
+}
+
+.feature-card {
+    background: var(--color-white);
+
+    padding: var(--spacing-md);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition-default);
+}
+
+/* Microinteração no hover */
+.feature-card:hover {
+    transform: scale(1.02);
+}
+
+.feature-card h3 {
+    margin-bottom: var(--spacing-sm);
+}
+
+/* =========================================
+   DASHBOARD SECTION
+========================================= */
+.dashboard__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+.preview-window {
+    background: var(--color-white);
+
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow-md);
+
+    display: flex;
+}
+
+.preview-sidebar {
+    width: 90px;
+    background: var(--color-secondary);
+}
+
+.preview-content {
+    flex: 1;
+    padding: var(--spacing-md);
+}
+
+.preview-chart {
+    height: 220px;
+    background: #c7d2fe;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.preview-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+}
+
+.preview-mini-card {
+    height: 80px;
+    background: #e0e7ff;
+    border-radius: var(--radius-md);
+}
+
+/* =========================================
+   TESTIMONIALS
+========================================= */
+.testimonials {
+    background: var(--color-light);
+}
+
+.testimonials__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+}
+
+.testimonial-card {
+    background: var(--color-white);
+
+    padding: var(--spacing-md);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.testimonial-card p {
+    margin-bottom: var(--spacing-sm);
+}
+
+/* =========================================
+   CTA
+========================================= */
+.cta {
+    background: linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-primary-dark)
+    );
+
+    color: var(--color-white);
+
+    padding: var(--spacing-xl) 0;
+
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.cta p {
+    margin-bottom: var(--spacing-md);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+.footer {
+    background: var(--color-secondary);
+    color: var(--color-white);
+}
+
+.footer__content {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+
+    padding: var(--spacing-xl) 0;
+}
+
+.footer__links {
+    display: flex;
+    gap: var(--spacing-lg);
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer li {
+    margin-bottom: var(--spacing-xs);
+}
+
+/* Seletor composto para links do footer */
+.footer a {
+    color: #cbd5e1;
+}
+
+.footer a:hover {
+    color: var(--color-white);
+}
+
+.footer__bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+
+    text-align: center;
+
+    padding: var(--spacing-sm);
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+/* Media Query para tablets */
+@media (max-width: 992px) {
+
+    .hero__content,
+    .dashboard__content {
+        grid-template-columns: 1fr;
+    }
+
+    .benefits__grid,
+    .testimonials__grid,
+    .features__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__text h1 {
+        font-size: 3rem;
+    }
+
+    .footer__content {
+        flex-direction: column;
+    }
+}
+
+/* Media Query para mobile */
+@media (max-width: 768px) {
+
+    .header__content {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+
+        padding: var(--spacing-sm) 0;
+    }
+
+    .nav__list {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 5rem 0;
+    }
+
+    .hero__text h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero__actions {
+        flex-direction: column;
+    }
+
+    .cta h2 {
+        font-size: 2rem;
+    }
+
+    .footer__links {
+        flex-direction: column;
+    }
+}
